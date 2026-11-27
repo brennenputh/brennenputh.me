@@ -22,30 +22,9 @@ main {
   margin-inline: auto;
 }
 
-header {
-  padding: 10px 10px;
-  font-size: x-large;
-  display: flex;
-
-  border-radius: 0px 0px 10px 10px;
-  border: 5px var(--secondary-color) solid;
-  border-top: 0;
-
-  > * {
-    vertical-align: center;
-    margin: auto 5px;
-  }
-}
-
-@media (max-width: 550px) {
-  header {
-    flex-direction: column;
-  }
-}
-
 body {
   max-width: var(--site-width);
-  margin: 0 auto 2em;
+  margin: 1em auto 2em;
   line-height: 1.4;
 }
 
@@ -105,6 +84,10 @@ p > code {
 
 .title {
   margin: 0;
+  text-align: center;
+}
+
+.subtitle {
   text-align: center;
 }
 
