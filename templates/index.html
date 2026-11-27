@@ -26,52 +26,19 @@
 <hr/>
 
 <h3 class="title">
-  Latest Blog Posts
+  Blog Posts
 </h3>
 {% set blog_section = get_section(path="blog/_index.md") %}
 <div class="page-container">
   {% for page in blog_section.pages %}
-    {% if loop.index <= 3 %}
-      <a href="{{ page.permalink }}">
-        <div class="page-item">
-            <h3 class="page-title">{{ page.title }}</h3>
-            <div class="page-info">
-              {{ page.date }} | Reading Time: {{ page.reading_time }}m
-            </div>
-        </div>
-      </a>
-    {% endif %}
-  {% endfor %}
-</div>
-
-<a href="{{ get_url(path="@/blog/_index.md")}}">
-  <div class="all-link">All Posts</div>
-</a>
-
-<hr />
-
-<h3 class="title">
-  Latest Reading Notes
-</h3>
-
-{% set reading_section = get_section(path="reading/_index.md") %}
-<div class="page-container">
-  {% for page in reading_section.pages %}
-    {% if loop.index <= 3 %}
-        <a href="{{ page.permalink }}">
-          <div class="page-item">
-              <h3 class="page-title">{{ page.title }}</h3>
-              <div class="page-info">
-                {{ page.date }} | Reading Time: {{ page.reading_time }}m
-              </div>
+    <a href="{{ page.permalink }}">
+      <div class="page-item">
+          <h3 class="page-title">{{ page.title }}</h3>
+          <div class="page-info">
+            {{ page.date }} | Reading Time: {{ page.reading_time }}m
           </div>
-        </a>  {% endif %}
+      </div>
+    </a>
   {% endfor %}
 </div>
-
-<a href="{{ get_url(path="@/reading/_index.md")}}">
-  <div class="all-link">All Notes</div>
-</a>
-
-
 {% endblock content %}
