@@ -1,0 +1,97 @@
+<!doctype html>
+
+<!-- vim: set ft=tera: -->
+
+<html lang="en">
+  <head>
+    
+  
+      <meta charset="utf-8" />
+      <link rel="stylesheet" href="/main.css" />
+      <meta name="color-scheme" content="light dark" />
+      <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    
+  <link rel="stylesheet" href="/blog/post.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" crossorigin="anonymous">
+
+  <!-- KaTeX Support -->
+  <!-- The loading of KaTeX is deferred to speed up page rendering -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.js" integrity="sha384-ykMNcWQhhTUb0YV9SPpPUFURHZ+tWmubkakGBP+OgNK/UXdO2gtzglWx0Rj9hnO3" crossorigin="anonymous"></script>
+  <!-- To automatically render math in text elements, include the auto-render extension: -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"></script>
+
+    
+  <title>Connecting to eduroam with NetworkManager on the CLI</title>
+
+    
+      <meta name="description" content="A place for the personal blog, projects, and wanderings of Brennen Puth.">
+      <meta property="og:url" content="https://brennenputh.me/blog/eduroam-zirconium/">
+      <meta property="og:site_name" content="Brennen Puth">
+      <link rel="canonical" href="https://brennenputh.me/blog/eduroam-zirconium/" />
+    
+    
+  <meta property="og:title" content="Connecting to eduroam with NetworkManager on the CLI">
+  <meta property="og:description" content="I decided to set myself up with Zirconium yesterday on my Framework 13.
+When I booted into Aurora (my chosen image to rebase from) I got the wifi working immediately.
+When I booted into Zirconium afte…">
+  <meta property="og:type" content="article">
+
+    
+      <link rel="alternate" type="application/rss+xml" title="RSS" href="https://brennenputh.me/rss.xml">
+    
+  </head>
+
+  <body>
+    <main>
+      <div class="container">
+<a href="/">← Home</a>
+<h2 class="title">
+  Connecting to eduroam with NetworkManager on the CLI
+</h2>
+<p class="subtitle">2025-12-12</p>
+
+<details class="job-search">
+  <summary>I'm looking for work! (click to expand)</summary>
+  <div>
+    <p>
+      I'm currently looking for work in the northeastern US.
+      I'll be available at the end of the school year, after graduating with a dual major in Computer Science and Cyber Operations.
+      As to my technical skills, I am a generalist with particular skills in web development, Java, Rust, and C++ (in order of experience). I am able to quickly pick up new languages and frameworks as necessary.
+      More importantly, I know which questions to ask of the people who need to use the software I produce. After all, software is for real people with real needs!
+      Email me if you need someone like me on your team, or you know someone who does. All leads are appreciated!
+    </p>
+  </div>
+</details>
+
+<p>I decided to set myself up with <a rel="external" href="https://github.com/zirconium-dev/zirconium">Zirconium</a> yesterday on my Framework 13.
+When I booted into Aurora (my chosen image to rebase from) I got the wifi working immediately.
+When I booted into Zirconium after switching, the wifi no longer worked.</p>
+<p>When trying to connect manually via nmtui, it would give me a message along the lines of "AP security could not be confirmed" and stop connecting.
+Other, non-enterprise networks worked fine.
+To fix this, I finally found <a rel="external" href="https://campus-rover.gitbook.io/lab-notebook/fiiva/infrastructure/linux_terminal_eduroam_setup">this post</a> which describes how to connect to eduroam using <code>nmcli</code>.</p>
+<p>The steps are as follows:</p>
+<ol>
+<li>
+<p>Find your network adapter with <code>ip link</code>.</p>
+</li>
+<li>
+<p>Create the connection with <code>nmcli con add type wifi con-name "eduroam" ifname $INTERFACE ssid "eduroam" wifi-sec.key-mgmt wpa-eap 802-1x.identity "$USERNAME" 802-1x.password "$PASSWORD" 802-1x.system-ca-certs yes 802-1x.eap "peap" 802-1x.phase2-auth mschapv2</code>.  Replace <code>$USERNAME</code> and <code>$PASSWORD</code> with the connection details you would use when connecting through a GUI.  Replace <code>$INTERFACE</code> with the WiFi interface you found in step 1.</p>
+</li>
+<li>
+<p>Bring the connection up with <code>nmcli connection up eduroam --ask</code>.</p>
+</li>
+</ol>
+
+
+<hr/>
+
+<footer>
+  <p>If you liked the above, subscribe via <a href="/rss.xml">RSS</a>.</p>
+  <p>If you didn't like the above, I don't know why you bothered scrolling to the footer, but I guess you can <a href="/">contact me about it</a>.</p>
+</footer>
+
+</div>
+    </main>
+  </body>
+</html>
