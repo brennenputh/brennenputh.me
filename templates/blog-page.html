@@ -1,7 +1,5 @@
 {% extends "base.html" %}
-{% block fake %}
-<!-- vim: set ft=tera: -->
-{% endblock fake %}
+{# vim: set ft=tera: #}
 
 {% component resize_image_relative(path: string, scale: float) -%}
 {% set mdata = get_image_metadata(path=path) %}
