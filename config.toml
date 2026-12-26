@@ -13,7 +13,7 @@ compile_sass = true
 build_search_index = true
 
 generate_feeds = true
-feed_filenames = ["rss.xml"]
+feed_filenames = ["rss.xml", "atom.xml"]
 
 [markdown]
 bottom_footnotes = true
